@@ -1,0 +1,483 @@
+
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Happy Birthday Ах аа 🎂</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      overflow: hidden;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background:
+        radial-gradient(circle at 15% 20%, rgba(255, 214, 102, 0.25), transparent 30%),
+        radial-gradient(circle at 85% 20%, rgba(168, 85, 247, 0.35), transparent 32%),
+        radial-gradient(circle at 50% 90%, rgba(244, 63, 94, 0.35), transparent 35%),
+        linear-gradient(135deg, #020617, #111827, #1e1b4b);
+    }
+
+    canvas {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .stars {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      background-image:
+        radial-gradient(circle, rgba(255,255,255,0.8) 1px, transparent 1px);
+      background-size: 38px 38px;
+      animation: moveStars 18s linear infinite;
+      opacity: 0.35;
+    }
+
+    @keyframes moveStars {
+      from { transform: translateY(0); }
+      to { transform: translateY(-120px); }
+    }
+
+    .scene {
+      position: relative;
+      z-index: 5;
+      width: 100%;
+      max-width: 520px;
+      min-height: 620px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .intro {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: 0.8s ease;
+    }
+
+    .intro.hide {
+      opacity: 0;
+      transform: scale(0.85);
+      pointer-events: none;
+    }
+
+    .envelope-wrap {
+      text-align: center;
+    }
+
+    .envelope {
+      position: relative;
+      width: min(340px, 82vw);
+      height: 220px;
+      margin: 0 auto 28px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, #fda4af, #c084fc);
+      box-shadow: 0 30px 80px rgba(0,0,0,0.45);
+      animation: envelopeFloat 2.6s ease-in-out infinite;
+      overflow: hidden;
+    }
+
+    @keyframes envelopeFloat {
+      0%, 100% { transform: translateY(0) rotate(-1deg); }
+      50% { transform: translateY(-14px) rotate(1deg); }
+    }
+
+    .envelope::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(145deg, transparent 50%, rgba(255,255,255,0.24) 50%);
+      clip-path: polygon(0 0, 50% 55%, 100% 0, 100% 100%, 0 100%);
+    }
+
+    .envelope::after {
+      content: "💌";
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      font-size: 76px;
+      filter: drop-shadow(0 10px 20px rgba(0,0,0,0.35));
+      animation: heartbeat 1.5s ease-in-out infinite;
+    }
+
+    @keyframes heartbeat {
+      0%, 100% { transform: scale(1); }
+      35% { transform: scale(1.12); }
+      55% { transform: scale(0.95); }
+    }
+
+    .intro h2 {
+      font-size: clamp(26px, 7vw, 42px);
+      margin-bottom: 12px;
+      text-shadow: 0 0 25px rgba(255,255,255,0.55);
+    }
+
+    .intro p {
+      opacity: 0.82;
+      margin-bottom: 22px;
+      line-height: 1.6;
+    }
+
+    .main-card {
+      position: absolute;
+      width: 100%;
+      max-width: 500px;
+      padding: 26px 22px;
+      border-radius: 34px;
+      text-align: center;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      backdrop-filter: blur(20px);
+      box-shadow: 0 40px 100px rgba(0,0,0,0.55);
+      opacity: 0;
+      transform: translateY(45px) scale(0.86) rotateX(18deg);
+      pointer-events: none;
+    }
+
+    .main-card.show {
+      opacity: 1;
+      transform: translateY(0) scale(1) rotateX(0);
+      pointer-events: auto;
+      transition: 1s cubic-bezier(.16,1,.3,1);
+    }
+
+    .badge {
+      display: inline-flex;
+      padding: 9px 15px;
+      border-radius: 999px;
+      margin-bottom: 15px;
+      font-size: 13px;
+      background: rgba(255,255,255,0.15);
+      border: 1px solid rgba(255,255,255,0.2);
+    }
+
+    h1 {
+      font-size: clamp(32px, 8vw, 52px);
+      line-height: 1.05;
+      margin-bottom: 16px;
+      background: linear-gradient(135deg, #fff, #fde68a, #f9a8d4);
+      -webkit-background-clip: text;
+      color: transparent;
+      text-shadow: 0 0 35px rgba(255,255,255,0.18);
+    }
+
+    .photo-ring {
+      position: relative;
+      width: min(245px, 70vw);
+      height: min(245px, 70vw);
+      margin: 0 auto 22px;
+      padding: 8px;
+      border-radius: 50%;
+      background: conic-gradient(from 0deg, #fde68a, #fb7185, #a78bfa, #60a5fa, #fde68a);
+      animation: spinGlow 4s linear infinite;
+      box-shadow: 0 0 45px rgba(251,113,133,0.45);
+    }
+
+    @keyframes spinGlow {
+      to { filter: hue-rotate(360deg); }
+    }
+
+    .photo-ring::before {
+      content: "";
+      position: absolute;
+      inset: -12px;
+      border-radius: 50%;
+      background: inherit;
+      filter: blur(22px);
+      opacity: 0.45;
+      z-index: -1;
+    }
+
+    .photo-ring img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 5px solid rgba(255,255,255,0.7);
+      display: block;
+    }
+
+    .message-box {
+      min-height: 180px;
+      padding: 18px;
+      border-radius: 24px;
+      background: rgba(0,0,0,0.26);
+      border: 1px solid rgba(255,255,255,0.15);
+      line-height: 1.7;
+      font-size: 16.5px;
+      text-align: left;
+      white-space: pre-line;
+    }
+
+    .signature {
+      margin-top: 16px;
+      font-weight: 800;
+      color: #fde68a;
+      text-align: center;
+      opacity: 0;
+      transform: translateY(12px);
+      transition: 0.8s ease;
+    }
+
+    .signature.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    button {
+      border: none;
+      cursor: pointer;
+      border-radius: 999px;
+      padding: 15px 24px;
+      font-size: 16px;
+      font-weight: 900;
+      color: #111827;
+      background: linear-gradient(135deg, #fde68a, #fb7185, #c084fc);
+      box-shadow: 0 18px 45px rgba(0,0,0,0.38);
+      transition: 0.25s ease;
+    }
+
+    button:hover {
+      transform: translateY(-4px) scale(1.05);
+      box-shadow: 0 25px 60px rgba(0,0,0,0.5);
+    }
+
+    .floating {
+      position: fixed;
+      z-index: 3;
+      pointer-events: none;
+      animation: floatEmoji linear forwards;
+    }
+
+    @keyframes floatEmoji {
+      from {
+        transform: translateY(0) rotate(0deg) scale(0.7);
+        opacity: 1;
+      }
+      to {
+        transform: translateY(-110vh) rotate(360deg) scale(1.2);
+        opacity: 0;
+      }
+    }
+
+    .hint {
+      margin-top: 13px;
+      font-size: 13px;
+      opacity: 0.7;
+    }
+
+    @media (max-width: 540px) {
+      body {
+        align-items: flex-start;
+        padding: 16px;
+      }
+
+      .scene {
+        min-height: 680px;
+      }
+
+      .main-card {
+        padding: 23px 17px;
+        border-radius: 28px;
+      }
+
+      .message-box {
+        font-size: 15.3px;
+        min-height: 210px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="stars"></div>
+  <canvas id="fireworks"></canvas>
+
+  <audio id="music" loop preload="auto">
+    <source src="song.mp3" type="audio/mpeg">
+  </audio>
+
+  <div class="scene">
+    <section id="intro" class="intro">
+      <div class="envelope-wrap">
+        <div class="envelope"></div>
+     
+        <p>Доорх товч дээр дараад мэндчилгээг нээгээрэй ✨</p>
+        <button onclick="startSurprise()">Нээх 💌</button>
+    
+      </div>
+    </section>
+
+    <main id="card" class="main-card">
+  
+
+      <h1>Happy Birthday 🎂</h1>
+
+      <div class="photo-ring">
+        <img src="photo.jpg" alt="Birthday photo">
+      </div>
+
+      <div id="message" class="message-box"></div>
+
+      <div id="signature" class="signature">
+     
+      </div>
+    </main>
+  </div>
+
+  <script>
+    const intro = document.getElementById("intro");
+    const card = document.getElementById("card");
+    const message = document.getElementById("message");
+    const signature = document.getElementById("signature");
+    const music = document.getElementById("music");
+
+    const text = ` Даваа ахдаа төрсөн өдрийн халуун мэнд хүргэе! 
+Эрүүл энх, аз жаргал, амжилт бүтээлээр дүүрэн сайхан жил байх болтугай. 🎂✨.`;
+
+    function startSurprise() {
+      intro.classList.add("hide");
+
+      setTimeout(() => {
+        card.classList.add("show");
+        playMusic();
+        typeText();
+        bigFireworkBurst();
+      }, 550);
+    }
+
+    function playMusic() {
+      music.volume = 0.75;
+      music.play().catch(() => {
+        console.log("Music file missing or browser blocked autoplay.");
+      });
+    }
+
+    function typeText() {
+      let i = 0;
+      message.textContent = "";
+
+      const typing = setInterval(() => {
+        message.textContent += text.charAt(i);
+        i++;
+
+        if (i >= text.length) {
+          clearInterval(typing);
+          signature.classList.add("show");
+        }
+      }, 34);
+    }
+
+    function createFloatingEmoji() {
+      const emoji = document.createElement("div");
+      const items = ["🎈", "🎂", "✨", "💜", "💛", "🎉", "⭐", "💫", "❤️"];
+      emoji.className = "floating";
+      emoji.textContent = items[Math.floor(Math.random() * items.length)];
+      emoji.style.left = Math.random() * 100 + "vw";
+      emoji.style.bottom = "-40px";
+      emoji.style.fontSize = 18 + Math.random() * 28 + "px";
+      emoji.style.animationDuration = 5 + Math.random() * 6 + "s";
+      document.body.appendChild(emoji);
+
+      setTimeout(() => emoji.remove(), 11000);
+    }
+
+    setInterval(createFloatingEmoji, 420);
+
+    const canvas = document.getElementById("fireworks");
+    const ctx = canvas.getContext("2d");
+
+    let w, h;
+    let particles = [];
+
+    function resizeCanvas() {
+      w = canvas.width = window.innerWidth;
+      h = canvas.height = window.innerHeight;
+    }
+
+    window.addEventListener("resize", resizeCanvas);
+    resizeCanvas();
+
+    function createFirework(x, y) {
+      const colors = ["#fde68a", "#fb7185", "#c084fc", "#60a5fa", "#ffffff"];
+
+      for (let i = 0; i < 70; i++) {
+        const angle = Math.PI * 2 * Math.random();
+        const speed = 2 + Math.random() * 5;
+
+        particles.push({
+          x,
+          y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          life: 80 + Math.random() * 25,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          size: 2 + Math.random() * 3
+        });
+      }
+    }
+
+    function animateFireworks() {
+      ctx.clearRect(0, 0, w, h);
+
+      particles.forEach((p, index) => {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.035;
+        p.life--;
+
+        ctx.globalAlpha = Math.max(p.life / 100, 0);
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+        ctx.fillStyle = p.color;
+        ctx.fill();
+
+        if (p.life <= 0) {
+          particles.splice(index, 1);
+        }
+      });
+
+      ctx.globalAlpha = 1;
+      requestAnimationFrame(animateFireworks);
+    }
+
+    animateFireworks();
+
+    function bigFireworkBurst() {
+      createFirework(w * 0.5, h * 0.28);
+      createFirework(w * 0.25, h * 0.38);
+      createFirework(w * 0.75, h * 0.38);
+
+      setTimeout(() => createFirework(w * 0.5, h * 0.45), 500);
+      setTimeout(() => createFirework(w * 0.2, h * 0.25), 850);
+      setTimeout(() => createFirework(w * 0.8, h * 0.25), 1050);
+    }
+
+    setInterval(() => {
+      createFirework(
+        Math.random() * w,
+        h * 0.15 + Math.random() * h * 0.35
+      );
+    }, 2200);
+  </script>
+</body>
+</html>
